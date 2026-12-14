@@ -66,3 +66,14 @@ def test_regression_gate(tmp_path):
     assert any("f1=0.8 is below 0.9" in p for p in problems)
     assert any("v3: no measured results" in p for p in problems)
     assert not any("fp=" in p for p in problems)
+
+
+def test_cost_estimate_uses_real_prompts_and_prices():
+    from evaluations.estimate_cost import OUTPUT_SCENARIOS, build_rows
+
+    rows = build_rows()
+    # 3 prompt versions x 2 splits x 3 models, 20 calls each, and cost grows with the output scenario.
+    assert len(rows) == 18 and all(r["calls"] == 20 for r in rows)
+    for r in rows:
+        costs = [r[f"cost_{k}_usd"] for k in OUTPUT_SCENARIOS]
+        assert r["input_tokens_est"] > 0 and costs == sorted(costs)

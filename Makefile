@@ -15,6 +15,9 @@ lint:
 eval:      ## deterministic reviewer only (free, no API key)
 	$(PY) -m evaluations.run_evals --reviewers deterministic --check
 
+estimate:  ## estimated LLM eval cost (free, no model calls)
+	$(PY) -m evaluations.estimate_cost
+
 eval-llm:  ## all prompt versions; makes paid API calls
 	$(PY) -m evaluations.run_evals --reviewers deterministic,v1,v2,v3 --check
 

@@ -111,6 +111,23 @@ reviewer, its retries and its grounding are covered by tests with a clearly labe
 but no model scores are reported until real calls are made. To measure them, add a key to `.env` and run
 `make eval-llm` (about 120 calls on `claude-opus-5-5` at low effort).
 
+### Estimated LLM cost (assumption, not measured)
+
+`make estimate` prices a full LLM run without calling any model. Input tokens come from the real rendered
+prompts for all 40 cases (characters / 4, so about ±25%). Output tokens per call are an **assumption**
+(low 800, typical 2,000, high 4,000, including hidden reasoning at effort `low`). Full table:
+[`reports/llm_cost_estimate.md`](reports/llm_cost_estimate.md).
+
+| Full run: 3 prompts x 40 cases = 120 calls | Input tokens (est.) | Low | Typical | High |
+|---|---|---|---|---|
+| `claude-opus-5-5` ($4 / $20 per M tokens) | ~205K | $2.74 | $5.62 | $10.42 |
+| `claude-sonnet-5-5` ($2 / $10) | ~205K | $1.37 | $2.81 | $5.21 |
+| `claude-haiku-5-5` ($0.10 / $0.50) | ~205K | $0.07 | $0.14 | $0.26 |
+
+V3 (few-shot) sends about 6x the input of V1 (~64K vs ~10K tokens per split), but on Opus the output side
+dominates, so V3 costs only about 25% more per run. These are planning numbers; the real token counts and
+cost are recorded per run by `run_evals` and will replace them.
+
 What the deterministic reviewer misses (held-out): meaning changes with no number ("before" → "after",
 "hospitals" → "shopping centers", "only at marked docking stations" → "at any public bike rack"), values
 written another way ("3 PM" for "15:00", "thirty days"), a savings claim with no comma or marker word, and a
@@ -123,12 +140,12 @@ free-text superlative ("the fastest in the industry"). Every failed case is list
 
 ```
 $ pytest -q
-58 passed in 0.74s
+59 passed in 0.64s
 ```
 
-58 tests (pytest counts each parametrized case) across error detection, Pydantic schemas, prompt handling
+59 tests (pytest counts each parametrized case) across error detection, Pydantic schemas, prompt handling
 and prompt regression rules, LLM failure handling (malformed JSON, API errors, invented findings, prompt
-injection), correction logic and guards, evaluation metrics and the regression gate, and the API endpoints.
+injection), correction logic and guards, evaluation metrics, the regression gate and the cost estimate, and the API endpoints.
 `ruff check .` passes.
 
 ## Screenshots
@@ -188,7 +205,8 @@ Other endpoints: `GET /health`, `GET /prompts`, `GET /reviews/{id}`. If `REVIEW_
 
 ## Limitations
 
-- **LLM results not measured yet** (no API key at run time). Nothing in this README estimates them.
+- **LLM results not measured yet** (no API key at run time). Only the *cost* is estimated (clearly labelled);
+  no LLM precision, recall or F1 is estimated.
 - **Small, synthetic dataset:** 40 cases and 103 reference problems, written by the same person who wrote
   the deterministic rules, so the rules' score is optimistic. Real generated documents will be messier.
 - **Fixed input layout:** requirements must be `REQ-XX | Category | Statement` lines; free-form specs are
