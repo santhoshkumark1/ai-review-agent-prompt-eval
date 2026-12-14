@@ -1,0 +1,61 @@
+{
+  "case_id": "ho_16",
+  "split": "held_out",
+  "domain": "bikeshare",
+  "difficulty": "complex",
+  "output_format": "json",
+  "description": "Two prices, missing item, short ID (JSON).",
+  "error_types": [
+    "formatting_difference",
+    "inconsistent_value",
+    "missing_requirement"
+  ],
+  "findings": [
+    {
+      "error_type": "inconsistent_value",
+      "requirement_id": "REQ-02",
+      "check": {
+        "type": "item_contains",
+        "req": "REQ-02",
+        "text": "$0.25",
+        "absent": "$0.50"
+      }
+    },
+    {
+      "error_type": "inconsistent_value",
+      "requirement_id": "REQ-03",
+      "check": {
+        "type": "item_contains",
+        "req": "REQ-03",
+        "text": "3 hours",
+        "absent": "2 hours"
+      }
+    },
+    {
+      "error_type": "missing_requirement",
+      "requirement_id": "REQ-06",
+      "check": {
+        "type": "present",
+        "req": "REQ-06"
+      }
+    },
+    {
+      "error_type": "formatting_difference",
+      "requirement_id": "REQ-01",
+      "check": {
+        "type": "strict_format",
+        "req": "REQ-01"
+      }
+    },
+    {
+      "error_type": "inconsistent_value",
+      "requirement_id": "REQ-04",
+      "check": {
+        "type": "item_contains",
+        "req": "REQ-04",
+        "text": "only at marked docking stations",
+        "absent": "at any public bike rack"
+      }
+    }
+  ]
+}

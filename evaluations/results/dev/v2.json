@@ -1,0 +1,12 @@
+{
+  "reviewer": "v2",
+  "split": "dev",
+  "timestamp": "2026-12-14T21:50:45+00:00",
+  "git_commit": "uncommitted",
+  "dataset_sha": "395ebe76c915",
+  "prompt_sha": "bb2328425c50",
+  "status": "not_measured",
+  "reason": "no LLM credentials in the environment",
+  "summary": null,
+  "cases": []
+}

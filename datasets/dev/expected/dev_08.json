@@ -1,0 +1,21 @@
+{
+  "case_id": "dev_08",
+  "split": "dev",
+  "domain": "gym",
+  "difficulty": "simple",
+  "output_format": "markdown",
+  "description": "Benefit claim appended to check-in.",
+  "error_types": [
+    "unsupported_claim"
+  ],
+  "findings": [
+    {
+      "error_type": "unsupported_claim",
+      "requirement_id": "REQ-05",
+      "check": {
+        "type": "absent_text",
+        "text": "eliminating all front-desk queues"
+      }
+    }
+  ]
+}

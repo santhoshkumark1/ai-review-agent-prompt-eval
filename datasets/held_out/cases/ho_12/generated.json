@@ -1,0 +1,40 @@
+{
+  "title": "Hotel Self Check-in Kiosk: build checklist",
+  "items": [
+    {
+      "id": "REQ-07",
+      "category": "Upgrades",
+      "statement": "Offer paid room upgrades at the kiosk."
+    },
+    {
+      "id": "REQ-01",
+      "category": "Check-in",
+      "statement": "Let guests check in from 3 PM on the arrival day."
+    },
+    {
+      "id": "REQ-02",
+      "category": "Identity",
+      "statement": "Scan a government ID before issuing a key card."
+    },
+    {
+      "id": "REQ-04",
+      "category": "Payments",
+      "statement": "Place a $100 hold for incidentals."
+    },
+    {
+      "id": "REQ-05",
+      "category": "Languages",
+      "statement": "Offer the interface in 4 languages."
+    },
+    {
+      "id": "REQ-03",
+      "category": "Keys",
+      "statement": "Issue up to 2 key cards per room."
+    },
+    {
+      "id": "REQ-06",
+      "category": "Support",
+      "statement": "Call the front desk if a check-in takes longer than 3 minutes."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Pet Adoption Portal: build checklist",
+  "items": [
+    {
+      "id": "REQ-01",
+      "category": "Listings",
+      "statement": "Show each animal's age, breed and vaccination status."
+    },
+    {
+      "id": "REQ-02",
+      "category": "Applications",
+      "statement": "Review adoption applications within 3 business days."
+    },
+    {
+      "id": "REQ-03",
+      "category": "Fees",
+      "statement": "Charge an adoption fee of $85 for cats and $150 for dogs."
+    },
+    {
+      "id": "REQ-04",
+      "category": "Visits",
+      "statement": "Require a home visit before a dog adoption."
+    },
+    {
+      "id": "REQ-05",
+      "category": "Privacy",
+      "statement": "Hide applicant addresses from other users."
+    },
+    {
+      "id": "REQ-03",
+      "category": "Fees",
+      "statement": "Charge an adoption fee of $85 for cats and $150 for dogs."
+    },
+    {
+      "id": "REQ-06",
+      "category": "Follow-up",
+      "statement": "Email adopters a check-in survey 30 days after adoption."
+    }
+  ]
+}

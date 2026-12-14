@@ -1,0 +1,10 @@
+{
+  "case_id": "dev_09",
+  "split": "dev",
+  "domain": "invoices",
+  "difficulty": "clean",
+  "output_format": "markdown",
+  "description": "Faithful rewording, no errors.",
+  "error_types": [],
+  "findings": []
+}

@@ -1,0 +1,23 @@
+{
+  "case_id": "dev_01",
+  "split": "dev",
+  "domain": "clinic",
+  "difficulty": "simple",
+  "output_format": "markdown",
+  "description": "Retention period changed.",
+  "error_types": [
+    "inconsistent_value"
+  ],
+  "findings": [
+    {
+      "error_type": "inconsistent_value",
+      "requirement_id": "REQ-03",
+      "check": {
+        "type": "item_contains",
+        "req": "REQ-03",
+        "text": "30 days",
+        "absent": "14 days"
+      }
+    }
+  ]
+}

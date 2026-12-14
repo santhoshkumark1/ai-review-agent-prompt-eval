@@ -1,0 +1,23 @@
+{
+  "case_id": "ho_01",
+  "split": "held_out",
+  "domain": "parking",
+  "difficulty": "simple",
+  "output_format": "markdown",
+  "description": "Grace period changed.",
+  "error_types": [
+    "inconsistent_value"
+  ],
+  "findings": [
+    {
+      "error_type": "inconsistent_value",
+      "requirement_id": "REQ-04",
+      "check": {
+        "type": "item_contains",
+        "req": "REQ-04",
+        "text": "15 minutes",
+        "absent": "30 minutes"
+      }
+    }
+  ]
+}

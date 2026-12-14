@@ -1,0 +1,64 @@
+{
+  "case_id": "ho_18",
+  "split": "held_out",
+  "domain": "conference",
+  "difficulty": "complex",
+  "output_format": "markdown",
+  "description": "Date, discount, spelled-out number, duplicate, claim.",
+  "error_types": [
+    "duplicate_information",
+    "formatting_difference",
+    "inconsistent_value",
+    "unsupported_claim"
+  ],
+  "findings": [
+    {
+      "error_type": "inconsistent_value",
+      "requirement_id": "REQ-01",
+      "check": {
+        "type": "item_contains",
+        "req": "REQ-01",
+        "text": "2027-02-28",
+        "absent": "2027-03-31"
+      }
+    },
+    {
+      "error_type": "inconsistent_value",
+      "requirement_id": "REQ-03",
+      "check": {
+        "type": "item_contains",
+        "req": "REQ-03",
+        "text": "15%",
+        "absent": "20%"
+      }
+    },
+    {
+      "error_type": "formatting_difference",
+      "requirement_id": "REQ-05",
+      "check": {
+        "type": "item_contains",
+        "req": "REQ-05",
+        "text": "30 days",
+        "absent": "thirty days"
+      }
+    },
+    {
+      "error_type": "duplicate_information",
+      "requirement_id": "REQ-02",
+      "check": {
+        "type": "id_count",
+        "req": "REQ-02",
+        "count": 1
+      }
+    },
+    {
+      "error_type": "unsupported_claim",
+      "requirement_id": null,
+      "generated_snippet": "Registration is the fastest in the industry.",
+      "check": {
+        "type": "absent_text",
+        "text": "fastest in the industry"
+      }
+    }
+  ]
+}

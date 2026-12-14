@@ -1,0 +1,21 @@
+{
+  "case_id": "dev_02",
+  "split": "dev",
+  "domain": "onboarding",
+  "difficulty": "simple",
+  "output_format": "markdown",
+  "description": "Laptop shipping requirement dropped.",
+  "error_types": [
+    "missing_requirement"
+  ],
+  "findings": [
+    {
+      "error_type": "missing_requirement",
+      "requirement_id": "REQ-04",
+      "check": {
+        "type": "present",
+        "req": "REQ-04"
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "case_id": "ho_15",
+  "split": "held_out",
+  "domain": "pets",
+  "difficulty": "complex",
+  "output_format": "markdown",
+  "description": "Category, survey timing, reworded item, privacy claim.",
+  "error_types": [
+    "inconsistent_value",
+    "incorrect_categorization",
+    "unsupported_claim"
+  ],
+  "findings": [
+    {
+      "error_type": "incorrect_categorization",
+      "requirement_id": "REQ-04",
+      "check": {
+        "type": "item_category",
+        "req": "REQ-04",
+        "category": "Visits"
+      }
+    },
+    {
+      "error_type": "inconsistent_value",
+      "requirement_id": "REQ-06",
+      "check": {
+        "type": "item_contains",
+        "req": "REQ-06",
+        "text": "30 days",
+        "absent": "60 days"
+      }
+    },
+    {
+      "error_type": "unsupported_claim",
+      "requirement_id": "REQ-05",
+      "check": {
+        "type": "absent_text",
+        "text": "applicant data can"
+      }
+    },
+    {
+      "error_type": "inconsistent_value",
+      "requirement_id": "REQ-04",
+      "check": {
+        "type": "item_contains",
+        "req": "REQ-04",
+        "text": "before a dog adoption",
+        "absent": "after a dog adoption"
+      }
+    }
+  ]
+}

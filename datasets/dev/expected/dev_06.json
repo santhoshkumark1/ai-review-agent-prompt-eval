@@ -1,0 +1,22 @@
+{
+  "case_id": "dev_06",
+  "split": "dev",
+  "domain": "solar",
+  "difficulty": "simple",
+  "output_format": "markdown",
+  "description": "Retention item filed under Monitoring.",
+  "error_types": [
+    "incorrect_categorization"
+  ],
+  "findings": [
+    {
+      "error_type": "incorrect_categorization",
+      "requirement_id": "REQ-04",
+      "check": {
+        "type": "item_category",
+        "req": "REQ-04",
+        "category": "Data Retention"
+      }
+    }
+  ]
+}

@@ -1,0 +1,727 @@
+{
+  "reviewer": "deterministic",
+  "split": "dev",
+  "timestamp": "2026-12-14T22:11:23+00:00",
+  "git_commit": "uncommitted",
+  "dataset_sha": "395ebe76c915",
+  "status": "measured",
+  "wall_time_s": 0.01,
+  "summary": {
+    "cases": 20,
+    "tp": 43,
+    "fp": 0,
+    "fn": 6,
+    "precision": 1.0,
+    "recall": 0.8776,
+    "f1": 0.9348,
+    "correction_accuracy": 0.8571,
+    "clean_cases_untouched": 1,
+    "clean_cases": 1,
+    "perfect_cases": 14,
+    "latency_mean_s": 0.0002,
+    "latency_p95_s": 0.0003,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0.0,
+    "cost_per_case_usd": 0.0,
+    "errors": 0,
+    "rejected_findings": 0,
+    "repair_retries": 0,
+    "by_error_type": {
+      "missing_requirement": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "invented_content": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "incorrect_ordering": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "duplicate_information": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "inconsistent_value": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.7857,
+        "f1": 0.88
+      },
+      "incorrect_categorization": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "formatting_difference": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.6667,
+        "f1": 0.8
+      },
+      "unsupported_claim": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "by_difficulty": {
+      "simple": {
+        "cases": 9,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fp": 0
+      },
+      "complex": {
+        "cases": 10,
+        "precision": 1.0,
+        "recall": 0.85,
+        "f1": 0.9189,
+        "fp": 0
+      },
+      "clean": {
+        "cases": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fp": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "dev_01",
+      "difficulty": "simple",
+      "format": "markdown",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [
+        "inconsistent_value"
+      ],
+      "fixes_passed": 1,
+      "fixes_total": 1,
+      "unfixed": [],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0005,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "dev_02",
+      "difficulty": "simple",
+      "format": "markdown",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [
+        "missing_requirement"
+      ],
+      "fixes_passed": 1,
+      "fixes_total": 1,
+      "unfixed": [],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "dev_03",
+      "difficulty": "simple",
+      "format": "markdown",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [
+        "invented_content"
+      ],
+      "fixes_passed": 1,
+      "fixes_total": 1,
+      "unfixed": [],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "dev_04",
+      "difficulty": "simple",
+      "format": "markdown",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [
+        "incorrect_ordering"
+      ],
+      "fixes_passed": 1,
+      "fixes_total": 1,
+      "unfixed": [],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "dev_05",
+      "difficulty": "simple",
+      "format": "markdown",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [
+        "duplicate_information"
+      ],
+      "fixes_passed": 1,
+      "fixes_total": 1,
+      "unfixed": [],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "dev_06",
+      "difficulty": "simple",
+      "format": "markdown",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [
+        "incorrect_categorization"
+      ],
+      "fixes_passed": 1,
+      "fixes_total": 1,
+      "unfixed": [],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "dev_07",
+      "difficulty": "simple",
+      "format": "markdown",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [
+        "formatting_difference"
+      ],
+      "fixes_passed": 1,
+      "fixes_total": 1,
+      "unfixed": [],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "dev_08",
+      "difficulty": "simple",
+      "format": "markdown",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [
+        "unsupported_claim"
+      ],
+      "fixes_passed": 1,
+      "fixes_total": 1,
+      "unfixed": [],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "dev_09",
+      "difficulty": "clean",
+      "format": "markdown",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [],
+      "fixes_passed": 0,
+      "fixes_total": 0,
+      "unfixed": [],
+      "clean_case_untouched": true,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "dev_10",
+      "difficulty": "simple",
+      "format": "json",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [
+        "inconsistent_value"
+      ],
+      "fixes_passed": 1,
+      "fixes_total": 1,
+      "unfixed": [],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0003,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "dev_11",
+      "difficulty": "complex",
+      "format": "markdown",
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [
+        "inconsistent_value",
+        "incorrect_categorization",
+        "missing_requirement",
+        "unsupported_claim",
+        "formatting_difference"
+      ],
+      "fixes_passed": 5,
+      "fixes_total": 5,
+      "unfixed": [],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "dev_12",
+      "difficulty": "complex",
+      "format": "markdown",
+      "tp": 3,
+      "fp": 0,
+      "fn": 1,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "error_type": "inconsistent_value",
+          "requirement_id": "REQ-05"
+        }
+      ],
+      "matched_types": [
+        "incorrect_ordering",
+        "inconsistent_value",
+        "unsupported_claim"
+      ],
+      "fixes_passed": 3,
+      "fixes_total": 4,
+      "unfixed": [
+        "inconsistent_value:REQ-05"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "dev_13",
+      "difficulty": "complex",
+      "format": "json",
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "error_type": "formatting_difference",
+          "requirement_id": "REQ-04"
+        }
+      ],
+      "matched_types": [
+        "formatting_difference",
+        "duplicate_information"
+      ],
+      "fixes_passed": 2,
+      "fixes_total": 3,
+      "unfixed": [
+        "formatting_difference:REQ-04"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "dev_14",
+      "difficulty": "complex",
+      "format": "markdown",
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "error_type": "inconsistent_value",
+          "requirement_id": "REQ-04"
+        }
+      ],
+      "matched_types": [
+        "missing_requirement",
+        "invented_content",
+        "inconsistent_value",
+        "formatting_difference"
+      ],
+      "fixes_passed": 4,
+      "fixes_total": 5,
+      "unfixed": [
+        "inconsistent_value:REQ-04"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "dev_15",
+      "difficulty": "complex",
+      "format": "markdown",
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [
+        "inconsistent_value",
+        "inconsistent_value",
+        "incorrect_categorization"
+      ],
+      "fixes_passed": 3,
+      "fixes_total": 3,
+      "unfixed": [],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "dev_16",
+      "difficulty": "complex",
+      "format": "markdown",
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "error_type": "formatting_difference",
+          "requirement_id": "REQ-01"
+        }
+      ],
+      "matched_types": [
+        "inconsistent_value",
+        "unsupported_claim"
+      ],
+      "fixes_passed": 1,
+      "fixes_total": 3,
+      "unfixed": [
+        "formatting_difference:REQ-01",
+        "unsupported_claim:REQ-02"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "dev_17",
+      "difficulty": "complex",
+      "format": "json",
+      "tp": 3,
+      "fp": 0,
+      "fn": 1,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "error_type": "inconsistent_value",
+          "requirement_id": "REQ-04"
+        }
+      ],
+      "matched_types": [
+        "missing_requirement",
+        "incorrect_ordering",
+        "incorrect_categorization"
+      ],
+      "fixes_passed": 3,
+      "fixes_total": 4,
+      "unfixed": [
+        "inconsistent_value:REQ-04"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "dev_18",
+      "difficulty": "complex",
+      "format": "markdown",
+      "tp": 3,
+      "fp": 0,
+      "fn": 1,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "error_type": "formatting_difference",
+          "requirement_id": "REQ-02"
+        }
+      ],
+      "matched_types": [
+        "inconsistent_value",
+        "formatting_difference",
+        "invented_content"
+      ],
+      "fixes_passed": 3,
+      "fixes_total": 4,
+      "unfixed": [
+        "formatting_difference:REQ-02"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "dev_19",
+      "difficulty": "complex",
+      "format": "markdown",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [
+        "incorrect_ordering",
+        "inconsistent_value",
+        "unsupported_claim",
+        "duplicate_information"
+      ],
+      "fixes_passed": 4,
+      "fixes_total": 4,
+      "unfixed": [],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "dev_20",
+      "difficulty": "complex",
+      "format": "markdown",
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [
+        "unsupported_claim",
+        "unsupported_claim",
+        "inconsistent_value",
+        "formatting_difference",
+        "missing_requirement"
+      ],
+      "fixes_passed": 5,
+      "fixes_total": 5,
+      "unfixed": [],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0003,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    }
+  ]
+}

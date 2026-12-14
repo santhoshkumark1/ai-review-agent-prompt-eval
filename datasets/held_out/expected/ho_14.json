@@ -1,0 +1,51 @@
+{
+  "case_id": "ho_14",
+  "split": "held_out",
+  "domain": "museum",
+  "difficulty": "complex",
+  "output_format": "markdown",
+  "description": "Invented item reuses REQ-03; capacity; spaced ID.",
+  "error_types": [
+    "formatting_difference",
+    "inconsistent_value",
+    "invented_content",
+    "missing_requirement"
+  ],
+  "findings": [
+    {
+      "error_type": "missing_requirement",
+      "requirement_id": "REQ-03",
+      "check": {
+        "type": "present",
+        "req": "REQ-03"
+      }
+    },
+    {
+      "error_type": "invented_content",
+      "requirement_id": null,
+      "generated_snippet": "Offer an audio guide for $5 per visitor.",
+      "check": {
+        "type": "absent_text",
+        "text": "Offer an audio guide for $5 per visitor."
+      }
+    },
+    {
+      "error_type": "inconsistent_value",
+      "requirement_id": "REQ-02",
+      "check": {
+        "type": "item_contains",
+        "req": "REQ-02",
+        "text": "120 visitors",
+        "absent": "150 visitors"
+      }
+    },
+    {
+      "error_type": "formatting_difference",
+      "requirement_id": "REQ-05",
+      "check": {
+        "type": "strict_format",
+        "req": "REQ-05"
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "case_id": "ho_12",
+  "split": "held_out",
+  "domain": "hotel",
+  "difficulty": "complex",
+  "output_format": "json",
+  "description": "Time in another form, invented upsell, moved item.",
+  "error_types": [
+    "formatting_difference",
+    "incorrect_ordering",
+    "invented_content"
+  ],
+  "findings": [
+    {
+      "error_type": "formatting_difference",
+      "requirement_id": "REQ-01",
+      "check": {
+        "type": "item_contains",
+        "req": "REQ-01",
+        "text": "15:00",
+        "absent": "3 PM"
+      }
+    },
+    {
+      "error_type": "invented_content",
+      "requirement_id": null,
+      "generated_snippet": "Offer paid room upgrades at the kiosk.",
+      "check": {
+        "type": "absent_text",
+        "text": "Offer paid room upgrades at the kiosk."
+      }
+    },
+    {
+      "error_type": "incorrect_ordering",
+      "requirement_id": "REQ-03",
+      "accept_ids": [
+        "REQ-03"
+      ],
+      "check": {
+        "type": "in_order"
+      }
+    }
+  ]
+}

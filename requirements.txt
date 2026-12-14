@@ -1,0 +1,14 @@
+# Runtime (pinned versions verified with Python 3.11 on 2026-12-14)
+anthropic==2.21.0
+openai==3.69.0
+fastapi==0.168.1
+uvicorn[standard]==0.57.0
+python-multipart==0.0.34
+httpx==0.29.0
+streamlit==1.68.0
+pandas==3.1.2
+plotly==7.2.0
+matplotlib==3.11.2
+pydantic==2.14.4
+PyYAML==6.0.4
+python-dotenv==1.2.4

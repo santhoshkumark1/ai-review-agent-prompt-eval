@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check .
+      - name: Unit tests
+        run: pytest -q
+      - name: Datasets are reproducible (rebuild must not change committed files)
+        run: |
+          python -m datasets.build_cases
+          git diff --exit-code datasets/
+      - name: Deterministic eval + regression gate
+        # Re-runs the free reviewer on every push and checks evaluations/thresholds.yaml.
+        # LLM results committed in evaluations/results/ are checked against their thresholds too.
+        run: python -m evaluations.run_evals --reviewers deterministic --check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eval-reports
+          path: reports/
+
+  llm-regression:
+    # Optional: only runs when the repository has an ANTHROPIC_API_KEY secret. Makes paid API calls.
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.ANTHROPIC_API_KEY != ''
+      - uses: actions/setup-python@v5
+        if: env.ANTHROPIC_API_KEY != ''
+        with:
+          python-version: "3.11"
+      - if: env.ANTHROPIC_API_KEY != ''
+        run: pip install -r requirements.txt
+      - name: Prompt regression on held-out cases
+        if: env.ANTHROPIC_API_KEY != ''
+        run: python -m evaluations.run_evals --reviewers v2,v3 --split held_out --check
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t ai-review-agent .

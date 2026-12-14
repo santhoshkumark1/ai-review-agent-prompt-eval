@@ -1,0 +1,10 @@
+{
+  "case_id": "ho_10",
+  "split": "held_out",
+  "domain": "meals",
+  "difficulty": "clean",
+  "output_format": "json",
+  "description": "Exact copy in JSON, no errors.",
+  "error_types": [],
+  "findings": []
+}

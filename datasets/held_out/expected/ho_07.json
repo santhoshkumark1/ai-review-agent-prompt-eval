@@ -1,0 +1,21 @@
+{
+  "case_id": "ho_07",
+  "split": "held_out",
+  "domain": "outages",
+  "difficulty": "simple",
+  "output_format": "markdown",
+  "description": "Item line missing bold ID.",
+  "error_types": [
+    "formatting_difference"
+  ],
+  "findings": [
+    {
+      "error_type": "formatting_difference",
+      "requirement_id": "REQ-02",
+      "check": {
+        "type": "strict_format",
+        "req": "REQ-02"
+      }
+    }
+  ]
+}

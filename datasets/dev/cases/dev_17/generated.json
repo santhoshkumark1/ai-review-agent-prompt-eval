@@ -1,0 +1,30 @@
+{
+  "title": "School Bus Tracker: build checklist",
+  "items": [
+    {
+      "id": "REQ-02",
+      "category": "Notifications",
+      "statement": "Notify parents when the bus is 10 minutes from their stop."
+    },
+    {
+      "id": "REQ-03",
+      "category": "Safety",
+      "statement": "Record each student boarding and leaving the bus."
+    },
+    {
+      "id": "REQ-01",
+      "category": "Tracking",
+      "statement": "Show the bus position to parents every 30 seconds during a route."
+    },
+    {
+      "id": "REQ-04",
+      "category": "Privacy",
+      "statement": "Show a parent every bus on the route."
+    },
+    {
+      "id": "REQ-05",
+      "category": "Accounts",
+      "statement": "Allow 2 guardian accounts per student."
+    }
+  ]
+}

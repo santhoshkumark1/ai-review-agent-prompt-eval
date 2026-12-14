@@ -1,0 +1,22 @@
+{
+  "case_id": "ho_03",
+  "split": "held_out",
+  "domain": "irrigation",
+  "difficulty": "simple",
+  "output_format": "markdown",
+  "description": "Invented heat-wave rule.",
+  "error_types": [
+    "invented_content"
+  ],
+  "findings": [
+    {
+      "error_type": "invented_content",
+      "requirement_id": null,
+      "generated_snippet": "Water twice as long during heat waves.",
+      "check": {
+        "type": "absent_text",
+        "text": "Water twice as long during heat waves."
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "case_id": "dev_19",
+  "split": "dev",
+  "domain": "invoices",
+  "difficulty": "complex",
+  "output_format": "markdown",
+  "description": "Swap, threshold value, speed claim, duplicate.",
+  "error_types": [
+    "duplicate_information",
+    "inconsistent_value",
+    "incorrect_ordering",
+    "unsupported_claim"
+  ],
+  "findings": [
+    {
+      "error_type": "incorrect_ordering",
+      "requirement_id": "REQ-02",
+      "accept_ids": [
+        "REQ-01",
+        "REQ-02"
+      ],
+      "check": {
+        "type": "in_order"
+      }
+    },
+    {
+      "error_type": "inconsistent_value",
+      "requirement_id": "REQ-01",
+      "check": {
+        "type": "item_contains",
+        "req": "REQ-01",
+        "text": "$10,000",
+        "absent": "$1,000"
+      }
+    },
+    {
+      "error_type": "unsupported_claim",
+      "requirement_id": null,
+      "generated_snippet": "All invoices are processed instantly with zero manual work.",
+      "check": {
+        "type": "absent_text",
+        "text": "processed instantly"
+      }
+    },
+    {
+      "error_type": "duplicate_information",
+      "requirement_id": "REQ-06",
+      "check": {
+        "type": "id_count",
+        "req": "REQ-06",
+        "count": 1
+      }
+    }
+  ]
+}

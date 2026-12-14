@@ -1,0 +1,22 @@
+{
+  "case_id": "ho_05",
+  "split": "held_out",
+  "domain": "pets",
+  "difficulty": "simple",
+  "output_format": "json",
+  "description": "Fee item repeated (JSON).",
+  "error_types": [
+    "duplicate_information"
+  ],
+  "findings": [
+    {
+      "error_type": "duplicate_information",
+      "requirement_id": "REQ-03",
+      "check": {
+        "type": "id_count",
+        "req": "REQ-03",
+        "count": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "case_id": "ho_04",
+  "split": "held_out",
+  "domain": "museum",
+  "difficulty": "simple",
+  "output_format": "markdown",
+  "description": "Members item moved to the top.",
+  "error_types": [
+    "incorrect_ordering"
+  ],
+  "findings": [
+    {
+      "error_type": "incorrect_ordering",
+      "requirement_id": "REQ-06",
+      "accept_ids": [
+        "REQ-06"
+      ],
+      "check": {
+        "type": "in_order"
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "case_id": "ho_20",
+  "split": "held_out",
+  "domain": "meals",
+  "difficulty": "complex",
+  "output_format": "markdown",
+  "description": "Two missing items, invented delivery, price, rewording.",
+  "error_types": [
+    "inconsistent_value",
+    "invented_content",
+    "missing_requirement"
+  ],
+  "findings": [
+    {
+      "error_type": "missing_requirement",
+      "requirement_id": "REQ-02",
+      "check": {
+        "type": "present",
+        "req": "REQ-02"
+      }
+    },
+    {
+      "error_type": "missing_requirement",
+      "requirement_id": "REQ-04",
+      "check": {
+        "type": "present",
+        "req": "REQ-04"
+      }
+    },
+    {
+      "error_type": "invented_content",
+      "requirement_id": null,
+      "generated_snippet": "Deliver the groceries for each plan within 2 hours.",
+      "check": {
+        "type": "absent_text",
+        "text": "Deliver the groceries for each plan within 2 hours."
+      }
+    },
+    {
+      "error_type": "inconsistent_value",
+      "requirement_id": "REQ-06",
+      "check": {
+        "type": "item_contains",
+        "req": "REQ-06",
+        "text": "$4.99",
+        "absent": "$5.99"
+      }
+    },
+    {
+      "error_type": "inconsistent_value",
+      "requirement_id": "REQ-01",
+      "check": {
+        "type": "item_contains",
+        "req": "REQ-01",
+        "text": "from saved recipes",
+        "absent": "from trending recipes"
+      }
+    }
+  ]
+}

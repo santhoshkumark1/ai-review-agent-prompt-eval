@@ -1,0 +1,21 @@
+[project]
+name = "ai-review-agent"
+version = "1.0.0"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 165
+target-version = "py311"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+# S101 asserts in the dataset builder/tests, B008 FastAPI Depends defaults, E402 sys.path setup in Streamlit pages
+ignore = ["B905", "S101", "B008", "E402"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]

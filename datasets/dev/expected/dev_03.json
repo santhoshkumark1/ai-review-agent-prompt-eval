@@ -1,0 +1,22 @@
+{
+  "case_id": "dev_03",
+  "split": "dev",
+  "domain": "warehouse",
+  "difficulty": "simple",
+  "output_format": "markdown",
+  "description": "Invented forecasting feature.",
+  "error_types": [
+    "invented_content"
+  ],
+  "findings": [
+    {
+      "error_type": "invented_content",
+      "requirement_id": null,
+      "generated_snippet": "Predict stockouts 7 days ahead with a forecasting model.",
+      "check": {
+        "type": "absent_text",
+        "text": "Predict stockouts 7 days ahead with a forecasting model."
+      }
+    }
+  ]
+}

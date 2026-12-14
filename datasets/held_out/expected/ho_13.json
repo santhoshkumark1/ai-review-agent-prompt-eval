@@ -1,0 +1,52 @@
+{
+  "case_id": "ho_13",
+  "split": "held_out",
+  "domain": "irrigation",
+  "difficulty": "complex",
+  "output_format": "markdown",
+  "description": "Two values, savings claim, reworded duplicate.",
+  "error_types": [
+    "duplicate_information",
+    "inconsistent_value",
+    "unsupported_claim"
+  ],
+  "findings": [
+    {
+      "error_type": "inconsistent_value",
+      "requirement_id": "REQ-03",
+      "check": {
+        "type": "item_contains",
+        "req": "REQ-03",
+        "text": "10 mm",
+        "absent": "5 mm"
+      }
+    },
+    {
+      "error_type": "inconsistent_value",
+      "requirement_id": "REQ-04",
+      "check": {
+        "type": "item_contains",
+        "req": "REQ-04",
+        "text": "40 minutes",
+        "absent": "60 minutes"
+      }
+    },
+    {
+      "error_type": "unsupported_claim",
+      "requirement_id": "REQ-02",
+      "check": {
+        "type": "absent_text",
+        "text": "cutting water use by 50%"
+      }
+    },
+    {
+      "error_type": "duplicate_information",
+      "requirement_id": "REQ-01",
+      "check": {
+        "type": "id_count",
+        "req": "REQ-01",
+        "count": 1
+      }
+    }
+  ]
+}

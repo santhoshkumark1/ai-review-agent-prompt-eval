@@ -1,0 +1,21 @@
+{
+  "case_id": "dev_07",
+  "split": "dev",
+  "domain": "schoolbus",
+  "difficulty": "simple",
+  "output_format": "markdown",
+  "description": "ID written without zero padding.",
+  "error_types": [
+    "formatting_difference"
+  ],
+  "findings": [
+    {
+      "error_type": "formatting_difference",
+      "requirement_id": "REQ-03",
+      "check": {
+        "type": "strict_format",
+        "req": "REQ-03"
+      }
+    }
+  ]
+}

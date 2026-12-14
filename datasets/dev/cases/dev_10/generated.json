@@ -1,0 +1,35 @@
+{
+  "title": "Smart Thermostat Firmware: build checklist",
+  "items": [
+    {
+      "id": "REQ-01",
+      "category": "Comfort",
+      "statement": "Hold the set temperature within 0.5 degrees."
+    },
+    {
+      "id": "REQ-02",
+      "category": "Scheduling",
+      "statement": "Support up to 6 schedule changes per day."
+    },
+    {
+      "id": "REQ-03",
+      "category": "Energy",
+      "statement": "Switch to eco mode after 30 minutes with no motion detected."
+    },
+    {
+      "id": "REQ-04",
+      "category": "Connectivity",
+      "statement": "Reconnect to Wi-Fi automatically within 60 seconds of a drop."
+    },
+    {
+      "id": "REQ-05",
+      "category": "Updates",
+      "statement": "Install firmware updates between 02:00 and 04:00 local time."
+    },
+    {
+      "id": "REQ-06",
+      "category": "Battery",
+      "statement": "Warn the user when the backup battery falls below 15%."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "case_id": "dev_04",
+  "split": "dev",
+  "domain": "library",
+  "difficulty": "simple",
+  "output_format": "markdown",
+  "description": "Accessibility item moved up.",
+  "error_types": [
+    "incorrect_ordering"
+  ],
+  "findings": [
+    {
+      "error_type": "incorrect_ordering",
+      "requirement_id": "REQ-05",
+      "accept_ids": [
+        "REQ-05"
+      ],
+      "check": {
+        "type": "in_order"
+      }
+    }
+  ]
+}

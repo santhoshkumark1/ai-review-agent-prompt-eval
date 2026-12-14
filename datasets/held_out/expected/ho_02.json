@@ -1,0 +1,21 @@
+{
+  "case_id": "ho_02",
+  "split": "held_out",
+  "domain": "hotel",
+  "difficulty": "simple",
+  "output_format": "markdown",
+  "description": "Languages requirement dropped.",
+  "error_types": [
+    "missing_requirement"
+  ],
+  "findings": [
+    {
+      "error_type": "missing_requirement",
+      "requirement_id": "REQ-05",
+      "check": {
+        "type": "present",
+        "req": "REQ-05"
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "case_id": "dev_14",
+  "split": "dev",
+  "domain": "library",
+  "difficulty": "complex",
+  "output_format": "markdown",
+  "description": "Invented item reuses REQ-03; loan limit changed; plain line.",
+  "error_types": [
+    "formatting_difference",
+    "inconsistent_value",
+    "invented_content",
+    "missing_requirement"
+  ],
+  "findings": [
+    {
+      "error_type": "missing_requirement",
+      "requirement_id": "REQ-03",
+      "check": {
+        "type": "present",
+        "req": "REQ-03"
+      }
+    },
+    {
+      "error_type": "invented_content",
+      "requirement_id": null,
+      "generated_snippet": "Give members a reading streak badge after 10 books.",
+      "check": {
+        "type": "absent_text",
+        "text": "Give members a reading streak badge after 10 books."
+      }
+    },
+    {
+      "error_type": "inconsistent_value",
+      "requirement_id": "REQ-02",
+      "check": {
+        "type": "item_contains",
+        "req": "REQ-02",
+        "text": "at most 5",
+        "absent": "at most 3"
+      }
+    },
+    {
+      "error_type": "formatting_difference",
+      "requirement_id": "REQ-06",
+      "check": {
+        "type": "strict_format",
+        "req": "REQ-06"
+      }
+    },
+    {
+      "error_type": "inconsistent_value",
+      "requirement_id": "REQ-04",
+      "check": {
+        "type": "item_contains",
+        "req": "REQ-04",
+        "text": "no late fees",
+        "absent": "a $1 daily late fee"
+      }
+    }
+  ]
+}

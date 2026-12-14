@@ -1,0 +1,53 @@
+{
+  "case_id": "dev_12",
+  "split": "dev",
+  "domain": "onboarding",
+  "difficulty": "complex",
+  "output_format": "markdown",
+  "description": "Order, weaker password rule, compliance claim.",
+  "error_types": [
+    "inconsistent_value",
+    "incorrect_ordering",
+    "unsupported_claim"
+  ],
+  "findings": [
+    {
+      "error_type": "incorrect_ordering",
+      "requirement_id": "REQ-06",
+      "accept_ids": [
+        "REQ-06"
+      ],
+      "check": {
+        "type": "in_order"
+      }
+    },
+    {
+      "error_type": "inconsistent_value",
+      "requirement_id": "REQ-02",
+      "check": {
+        "type": "item_contains",
+        "req": "REQ-02",
+        "text": "12 characters",
+        "absent": "8 characters"
+      }
+    },
+    {
+      "error_type": "unsupported_claim",
+      "requirement_id": "REQ-03",
+      "check": {
+        "type": "absent_text",
+        "text": "fully compliant"
+      }
+    },
+    {
+      "error_type": "inconsistent_value",
+      "requirement_id": "REQ-05",
+      "check": {
+        "type": "item_contains",
+        "req": "REQ-05",
+        "text": "every Monday",
+        "absent": "every Friday"
+      }
+    }
+  ]
+}

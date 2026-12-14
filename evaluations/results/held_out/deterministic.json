@@ -1,0 +1,741 @@
+{
+  "reviewer": "deterministic",
+  "split": "held_out",
+  "timestamp": "2026-12-14T22:11:23+00:00",
+  "git_commit": "uncommitted",
+  "dataset_sha": "8e6b16943e63",
+  "status": "measured",
+  "wall_time_s": 0.01,
+  "summary": {
+    "cases": 20,
+    "tp": 46,
+    "fp": 0,
+    "fn": 8,
+    "precision": 1.0,
+    "recall": 0.8519,
+    "f1": 0.92,
+    "correction_accuracy": 0.8333,
+    "clean_cases_untouched": 2,
+    "clean_cases": 2,
+    "perfect_cases": 13,
+    "latency_mean_s": 0.0002,
+    "latency_p95_s": 0.0003,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0.0,
+    "cost_per_case_usd": 0.0,
+    "errors": 0,
+    "rejected_findings": 0,
+    "repair_retries": 0,
+    "by_error_type": {
+      "missing_requirement": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "invented_content": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "incorrect_ordering": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "duplicate_information": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "inconsistent_value": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571
+      },
+      "incorrect_categorization": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "formatting_difference": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571
+      },
+      "unsupported_claim": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.7143,
+        "f1": 0.8333
+      }
+    },
+    "by_difficulty": {
+      "simple": {
+        "cases": 8,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fp": 0
+      },
+      "complex": {
+        "cases": 10,
+        "precision": 1.0,
+        "recall": 0.8261,
+        "f1": 0.9048,
+        "fp": 0
+      },
+      "clean": {
+        "cases": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fp": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "ho_01",
+      "difficulty": "simple",
+      "format": "markdown",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [
+        "inconsistent_value"
+      ],
+      "fixes_passed": 1,
+      "fixes_total": 1,
+      "unfixed": [],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0003,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_02",
+      "difficulty": "simple",
+      "format": "markdown",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [
+        "missing_requirement"
+      ],
+      "fixes_passed": 1,
+      "fixes_total": 1,
+      "unfixed": [],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_03",
+      "difficulty": "simple",
+      "format": "markdown",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [
+        "invented_content"
+      ],
+      "fixes_passed": 1,
+      "fixes_total": 1,
+      "unfixed": [],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_04",
+      "difficulty": "simple",
+      "format": "markdown",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [
+        "incorrect_ordering"
+      ],
+      "fixes_passed": 1,
+      "fixes_total": 1,
+      "unfixed": [],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_05",
+      "difficulty": "simple",
+      "format": "json",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [
+        "duplicate_information"
+      ],
+      "fixes_passed": 1,
+      "fixes_total": 1,
+      "unfixed": [],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_06",
+      "difficulty": "simple",
+      "format": "markdown",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [
+        "incorrect_categorization"
+      ],
+      "fixes_passed": 1,
+      "fixes_total": 1,
+      "unfixed": [],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_07",
+      "difficulty": "simple",
+      "format": "markdown",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [
+        "formatting_difference"
+      ],
+      "fixes_passed": 1,
+      "fixes_total": 1,
+      "unfixed": [],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_08",
+      "difficulty": "simple",
+      "format": "markdown",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [
+        "unsupported_claim"
+      ],
+      "fixes_passed": 1,
+      "fixes_total": 1,
+      "unfixed": [],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_09",
+      "difficulty": "clean",
+      "format": "markdown",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [],
+      "fixes_passed": 0,
+      "fixes_total": 0,
+      "unfixed": [],
+      "clean_case_untouched": true,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_10",
+      "difficulty": "clean",
+      "format": "json",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [],
+      "fixes_passed": 0,
+      "fixes_total": 0,
+      "unfixed": [],
+      "clean_case_untouched": true,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_11",
+      "difficulty": "complex",
+      "format": "markdown",
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [
+        "inconsistent_value",
+        "unsupported_claim",
+        "incorrect_categorization",
+        "missing_requirement",
+        "formatting_difference"
+      ],
+      "fixes_passed": 5,
+      "fixes_total": 5,
+      "unfixed": [],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_12",
+      "difficulty": "complex",
+      "format": "json",
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "error_type": "formatting_difference",
+          "requirement_id": "REQ-01"
+        }
+      ],
+      "matched_types": [
+        "invented_content",
+        "incorrect_ordering"
+      ],
+      "fixes_passed": 2,
+      "fixes_total": 3,
+      "unfixed": [
+        "formatting_difference:REQ-01"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_13",
+      "difficulty": "complex",
+      "format": "markdown",
+      "tp": 3,
+      "fp": 0,
+      "fn": 1,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "error_type": "unsupported_claim",
+          "requirement_id": "REQ-02"
+        }
+      ],
+      "matched_types": [
+        "inconsistent_value",
+        "inconsistent_value",
+        "duplicate_information"
+      ],
+      "fixes_passed": 3,
+      "fixes_total": 4,
+      "unfixed": [
+        "unsupported_claim:REQ-02"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0003,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_14",
+      "difficulty": "complex",
+      "format": "markdown",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [
+        "missing_requirement",
+        "invented_content",
+        "inconsistent_value",
+        "formatting_difference"
+      ],
+      "fixes_passed": 4,
+      "fixes_total": 4,
+      "unfixed": [],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_15",
+      "difficulty": "complex",
+      "format": "markdown",
+      "tp": 3,
+      "fp": 0,
+      "fn": 1,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "error_type": "inconsistent_value",
+          "requirement_id": "REQ-04"
+        }
+      ],
+      "matched_types": [
+        "incorrect_categorization",
+        "inconsistent_value",
+        "unsupported_claim"
+      ],
+      "fixes_passed": 2,
+      "fixes_total": 4,
+      "unfixed": [
+        "unsupported_claim:REQ-05",
+        "inconsistent_value:REQ-04"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_16",
+      "difficulty": "complex",
+      "format": "json",
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "error_type": "inconsistent_value",
+          "requirement_id": "REQ-04"
+        }
+      ],
+      "matched_types": [
+        "inconsistent_value",
+        "inconsistent_value",
+        "missing_requirement",
+        "formatting_difference"
+      ],
+      "fixes_passed": 4,
+      "fixes_total": 5,
+      "unfixed": [
+        "inconsistent_value:REQ-04"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_17",
+      "difficulty": "complex",
+      "format": "markdown",
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "error_type": "inconsistent_value",
+          "requirement_id": "REQ-05"
+        }
+      ],
+      "matched_types": [
+        "incorrect_ordering",
+        "formatting_difference",
+        "invented_content",
+        "incorrect_categorization"
+      ],
+      "fixes_passed": 4,
+      "fixes_total": 5,
+      "unfixed": [
+        "inconsistent_value:REQ-05"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_18",
+      "difficulty": "complex",
+      "format": "markdown",
+      "tp": 3,
+      "fp": 0,
+      "fn": 2,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "error_type": "formatting_difference",
+          "requirement_id": "REQ-05"
+        },
+        {
+          "error_type": "unsupported_claim",
+          "requirement_id": null
+        }
+      ],
+      "matched_types": [
+        "inconsistent_value",
+        "inconsistent_value",
+        "duplicate_information"
+      ],
+      "fixes_passed": 3,
+      "fixes_total": 5,
+      "unfixed": [
+        "formatting_difference:REQ-05",
+        "unsupported_claim"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_19",
+      "difficulty": "complex",
+      "format": "markdown",
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [
+        "unsupported_claim",
+        "unsupported_claim",
+        "formatting_difference",
+        "inconsistent_value",
+        "incorrect_ordering",
+        "incorrect_categorization"
+      ],
+      "fixes_passed": 6,
+      "fixes_total": 6,
+      "unfixed": [],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_20",
+      "difficulty": "complex",
+      "format": "markdown",
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "error_type": "inconsistent_value",
+          "requirement_id": "REQ-01"
+        }
+      ],
+      "matched_types": [
+        "missing_requirement",
+        "missing_requirement",
+        "invented_content",
+        "inconsistent_value"
+      ],
+      "fixes_passed": 4,
+      "fixes_total": 5,
+      "unfixed": [
+        "inconsistent_value:REQ-01"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 0,
+      "rejected_reasons": [],
+      "latency_s": 0.0002,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0,
+      "llm_calls": 0,
+      "repair_retries": 0,
+      "error": null
+    }
+  ]
+}

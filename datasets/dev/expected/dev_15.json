@@ -1,0 +1,43 @@
+{
+  "case_id": "dev_15",
+  "split": "dev",
+  "domain": "delivery",
+  "difficulty": "complex",
+  "output_format": "markdown",
+  "description": "Two values and a category, with reworded items.",
+  "error_types": [
+    "inconsistent_value",
+    "incorrect_categorization"
+  ],
+  "findings": [
+    {
+      "error_type": "inconsistent_value",
+      "requirement_id": "REQ-03",
+      "check": {
+        "type": "item_contains",
+        "req": "REQ-03",
+        "text": "3%",
+        "absent": "5%"
+      }
+    },
+    {
+      "error_type": "inconsistent_value",
+      "requirement_id": "REQ-06",
+      "check": {
+        "type": "item_contains",
+        "req": "REQ-06",
+        "text": "45 minutes",
+        "absent": "60 minutes"
+      }
+    },
+    {
+      "error_type": "incorrect_categorization",
+      "requirement_id": "REQ-04",
+      "check": {
+        "type": "item_category",
+        "req": "REQ-04",
+        "category": "Support"
+      }
+    }
+  ]
+}

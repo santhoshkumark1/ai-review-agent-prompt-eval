@@ -1,0 +1,10 @@
+{
+  "case_id": "ho_09",
+  "split": "held_out",
+  "domain": "helpdesk",
+  "difficulty": "clean",
+  "output_format": "markdown",
+  "description": "Faithful rewording, no errors.",
+  "error_types": [],
+  "findings": []
+}

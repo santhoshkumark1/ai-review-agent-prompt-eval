@@ -1,0 +1,35 @@
+{
+  "title": "Recipe Meal Planner: build checklist",
+  "items": [
+    {
+      "id": "REQ-01",
+      "category": "Planning",
+      "statement": "Generate a 7-day meal plan from saved recipes."
+    },
+    {
+      "id": "REQ-02",
+      "category": "Nutrition",
+      "statement": "Show calories per serving for each recipe."
+    },
+    {
+      "id": "REQ-03",
+      "category": "Shopping",
+      "statement": "Build a shopping list grouped by store aisle."
+    },
+    {
+      "id": "REQ-04",
+      "category": "Diets",
+      "statement": "Filter recipes for vegetarian, vegan and gluten-free diets."
+    },
+    {
+      "id": "REQ-05",
+      "category": "Sharing",
+      "statement": "Let users share a plan with up to 3 household members."
+    },
+    {
+      "id": "REQ-06",
+      "category": "Pricing",
+      "statement": "Charge $4.99 per month for the premium tier."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "case_id": "ho_08",
+  "split": "held_out",
+  "domain": "conference",
+  "difficulty": "simple",
+  "output_format": "markdown",
+  "description": "Certification claim on badges.",
+  "error_types": [
+    "unsupported_claim"
+  ],
+  "findings": [
+    {
+      "error_type": "unsupported_claim",
+      "requirement_id": "REQ-04",
+      "check": {
+        "type": "absent_text",
+        "text": "GDPR certified"
+      }
+    }
+  ]
+}

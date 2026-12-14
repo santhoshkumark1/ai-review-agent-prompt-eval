@@ -1,0 +1,30 @@
+{
+  "title": "City Bike-Share App: build checklist",
+  "items": [
+    {
+      "id": "R-1",
+      "category": "Unlocking",
+      "statement": "Unlock a bike by scanning its QR code."
+    },
+    {
+      "id": "REQ-02",
+      "category": "Pricing",
+      "statement": "Charge $1 to unlock plus $0.50 per minute."
+    },
+    {
+      "id": "REQ-03",
+      "category": "Limits",
+      "statement": "End rides automatically after 2 hours."
+    },
+    {
+      "id": "REQ-04",
+      "category": "Parking",
+      "statement": "Accept returns at any public bike rack."
+    },
+    {
+      "id": "REQ-05",
+      "category": "Maintenance",
+      "statement": "Flag a bike for repair after 2 damage reports."
+    }
+  ]
+}

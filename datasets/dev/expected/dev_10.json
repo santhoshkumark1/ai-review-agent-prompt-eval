@@ -1,0 +1,23 @@
+{
+  "case_id": "dev_10",
+  "split": "dev",
+  "domain": "thermostat",
+  "difficulty": "simple",
+  "output_format": "json",
+  "description": "Eco-mode delay changed (JSON).",
+  "error_types": [
+    "inconsistent_value"
+  ],
+  "findings": [
+    {
+      "error_type": "inconsistent_value",
+      "requirement_id": "REQ-03",
+      "check": {
+        "type": "item_contains",
+        "req": "REQ-03",
+        "text": "2 hours",
+        "absent": "30 minutes"
+      }
+    }
+  ]
+}

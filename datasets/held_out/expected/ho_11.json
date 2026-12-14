@@ -1,0 +1,61 @@
+{
+  "case_id": "ho_11",
+  "split": "held_out",
+  "domain": "parking",
+  "difficulty": "complex",
+  "output_format": "markdown",
+  "description": "Daily cap, uptime claim, category, missing receipts.",
+  "error_types": [
+    "formatting_difference",
+    "inconsistent_value",
+    "incorrect_categorization",
+    "missing_requirement",
+    "unsupported_claim"
+  ],
+  "findings": [
+    {
+      "error_type": "inconsistent_value",
+      "requirement_id": "REQ-01",
+      "check": {
+        "type": "item_contains",
+        "req": "REQ-01",
+        "text": "$24",
+        "absent": "$20"
+      }
+    },
+    {
+      "error_type": "unsupported_claim",
+      "requirement_id": null,
+      "generated_snippet": "The system guarantees 100% uptime.",
+      "check": {
+        "type": "absent_text",
+        "text": "100% uptime"
+      }
+    },
+    {
+      "error_type": "incorrect_categorization",
+      "requirement_id": "REQ-05",
+      "check": {
+        "type": "item_category",
+        "req": "REQ-05",
+        "category": "Security"
+      }
+    },
+    {
+      "error_type": "missing_requirement",
+      "requirement_id": "REQ-03",
+      "check": {
+        "type": "present",
+        "req": "REQ-03"
+      }
+    },
+    {
+      "error_type": "formatting_difference",
+      "requirement_id": "REQ-06",
+      "check": {
+        "type": "strict_format",
+        "req": "REQ-06"
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "case_id": "ho_17",
+  "split": "held_out",
+  "domain": "outages",
+  "difficulty": "complex",
+  "output_format": "markdown",
+  "description": "Moved item, value in minutes, invented credit, category.",
+  "error_types": [
+    "formatting_difference",
+    "inconsistent_value",
+    "incorrect_categorization",
+    "incorrect_ordering",
+    "invented_content"
+  ],
+  "findings": [
+    {
+      "error_type": "incorrect_ordering",
+      "requirement_id": "REQ-05",
+      "accept_ids": [
+        "REQ-05"
+      ],
+      "check": {
+        "type": "in_order"
+      }
+    },
+    {
+      "error_type": "formatting_difference",
+      "requirement_id": "REQ-02",
+      "check": {
+        "type": "item_contains",
+        "req": "REQ-02",
+        "text": "2 hours",
+        "absent": "120 minutes"
+      }
+    },
+    {
+      "error_type": "invented_content",
+      "requirement_id": null,
+      "generated_snippet": "Credit customers $10 for outages longer than 24 hours.",
+      "check": {
+        "type": "absent_text",
+        "text": "Credit customers $10 for outages longer than 24 hours."
+      }
+    },
+    {
+      "error_type": "incorrect_categorization",
+      "requirement_id": "REQ-03",
+      "check": {
+        "type": "item_category",
+        "req": "REQ-03",
+        "category": "Channels"
+      }
+    },
+    {
+      "error_type": "inconsistent_value",
+      "requirement_id": "REQ-05",
+      "check": {
+        "type": "item_contains",
+        "req": "REQ-05",
+        "text": "hospitals",
+        "absent": "shopping centers"
+      }
+    }
+  ]
+}

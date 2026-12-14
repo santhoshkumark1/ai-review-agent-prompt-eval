@@ -1,0 +1,16 @@
+# Regression gate for reviewers and prompt versions (checked in CI by `python -m evaluations.regression`).
+# Keys are <metric>_min or <metric>_max. Metrics: precision, recall, f1, correction_accuracy, fp, fn, errors,
+# latency_mean_s, cost_per_case_usd.
+# required: true  -> missing or "not measured" results fail the gate (used for the deterministic reviewer,
+#                    which CI re-runs on every push). LLM blocks are checked whenever measured results exist.
+thresholds:
+  dev:
+    deterministic: {required: true, precision_min: 0.95, recall_min: 0.85, f1_min: 0.90, correction_accuracy_min: 0.80}
+    v1: {f1_min: 0.40, errors_max: 2}
+    v2: {f1_min: 0.60, errors_max: 2}
+    v3: {f1_min: 0.70, errors_max: 2}
+  held_out:
+    deterministic: {required: true, precision_min: 0.95, recall_min: 0.80, f1_min: 0.88, correction_accuracy_min: 0.78}
+    v1: {f1_min: 0.40, errors_max: 2}
+    v2: {f1_min: 0.60, errors_max: 2}
+    v3: {f1_min: 0.70, errors_max: 2, cost_per_case_usd_max: 0.20}

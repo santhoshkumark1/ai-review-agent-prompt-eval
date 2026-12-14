@@ -1,0 +1,22 @@
+{
+  "case_id": "dev_05",
+  "split": "dev",
+  "domain": "delivery",
+  "difficulty": "simple",
+  "output_format": "markdown",
+  "description": "Notification item repeated.",
+  "error_types": [
+    "duplicate_information"
+  ],
+  "findings": [
+    {
+      "error_type": "duplicate_information",
+      "requirement_id": "REQ-02",
+      "check": {
+        "type": "id_count",
+        "req": "REQ-02",
+        "count": 1
+      }
+    }
+  ]
+}

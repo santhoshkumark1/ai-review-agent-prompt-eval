@@ -1,0 +1,22 @@
+{
+  "case_id": "ho_06",
+  "split": "held_out",
+  "domain": "bikeshare",
+  "difficulty": "simple",
+  "output_format": "markdown",
+  "description": "Repair rule filed under Safety.",
+  "error_types": [
+    "incorrect_categorization"
+  ],
+  "findings": [
+    {
+      "error_type": "incorrect_categorization",
+      "requirement_id": "REQ-05",
+      "check": {
+        "type": "item_category",
+        "req": "REQ-05",
+        "category": "Maintenance"
+      }
+    }
+  ]
+}
