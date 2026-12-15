@@ -1,12 +1,998 @@
 {
   "reviewer": "v1",
   "split": "held_out",
-  "timestamp": "2026-12-14T21:50:45+00:00",
-  "git_commit": "uncommitted",
+  "timestamp": "2026-12-15T02:04:06+00:00",
+  "git_commit": "df42f82",
   "dataset_sha": "8e6b16943e63",
   "prompt_sha": "c2b3d2614adf",
-  "status": "not_measured",
-  "reason": "no LLM credentials in the environment",
-  "summary": null,
-  "cases": []
+  "provider": "openai",
+  "model": "gpt-6.2-sol",
+  "status": "measured",
+  "wall_time_s": 53.79,
+  "summary": {
+    "cases": 20,
+    "tp": 9,
+    "fp": 1,
+    "fn": 45,
+    "precision": 0.9,
+    "recall": 0.1667,
+    "f1": 0.2812,
+    "correction_accuracy": 0.1852,
+    "clean_cases_untouched": 2,
+    "clean_cases": 2,
+    "perfect_cases": 3,
+    "latency_mean_s": 9.5007,
+    "latency_p95_s": 13.808,
+    "input_tokens": 9225,
+    "output_tokens": 15384,
+    "cost_usd": 0.1723,
+    "cost_per_case_usd": 0.008615,
+    "errors": 0,
+    "rejected_findings": 74,
+    "repair_retries": 0,
+    "by_error_type": {
+      "missing_requirement": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 6,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "invented_content": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 4,
+        "precision": 0.5,
+        "recall": 0.2,
+        "f1": 0.2857
+      },
+      "incorrect_ordering": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "duplicate_information": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "inconsistent_value": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 15,
+        "precision": 1.0,
+        "recall": 0.0625,
+        "f1": 0.1176
+      },
+      "incorrect_categorization": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "formatting_difference": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 6,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4
+      },
+      "unsupported_claim": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.7143,
+        "f1": 0.8333
+      }
+    },
+    "by_difficulty": {
+      "simple": {
+        "cases": 8,
+        "precision": 1.0,
+        "recall": 0.125,
+        "f1": 0.2222,
+        "fp": 0
+      },
+      "complex": {
+        "cases": 10,
+        "precision": 0.8889,
+        "recall": 0.1739,
+        "f1": 0.2909,
+        "fp": 1
+      },
+      "clean": {
+        "cases": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "fp": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "ho_01",
+      "difficulty": "simple",
+      "format": "markdown",
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "error_type": "inconsistent_value",
+          "requirement_id": "REQ-04"
+        }
+      ],
+      "matched_types": [],
+      "fixes_passed": 0,
+      "fixes_total": 1,
+      "unfixed": [
+        "inconsistent_value:REQ-04"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 2,
+      "rejected_reasons": [
+        "schema:  Value error, formatting_difference cannot use action 'delete' (allowed: ['replace'])",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'"
+      ],
+      "latency_s": 4.7667,
+      "input_tokens": 440,
+      "output_tokens": 330,
+      "cost_usd": 0.00418,
+      "llm_calls": 1,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_02",
+      "difficulty": "simple",
+      "format": "markdown",
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "error_type": "missing_requirement",
+          "requirement_id": "REQ-05"
+        }
+      ],
+      "matched_types": [],
+      "fixes_passed": 0,
+      "fixes_total": 1,
+      "unfixed": [
+        "missing_requirement:REQ-05"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 2,
+      "rejected_reasons": [
+        "schema:  Value error, formatting_difference cannot use action 'delete' (allowed: ['replace'])",
+        "schema: suggested_correction.action Input should be 'insert', 'delete', 'replace' or 'move'"
+      ],
+      "latency_s": 5.9929,
+      "input_tokens": 427,
+      "output_tokens": 450,
+      "cost_usd": 0.005354,
+      "llm_calls": 1,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_03",
+      "difficulty": "simple",
+      "format": "markdown",
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "error_type": "invented_content",
+          "requirement_id": null
+        }
+      ],
+      "matched_types": [],
+      "fixes_passed": 0,
+      "fixes_total": 1,
+      "unfixed": [
+        "invented_content"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 2,
+      "rejected_reasons": [
+        "schema:  Value error, formatting_difference cannot use action 'delete' (allowed: ['replace'])",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'"
+      ],
+      "latency_s": 4.8172,
+      "input_tokens": 463,
+      "output_tokens": 363,
+      "cost_usd": 0.004556,
+      "llm_calls": 1,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_04",
+      "difficulty": "simple",
+      "format": "markdown",
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "error_type": "incorrect_ordering",
+          "requirement_id": "REQ-06"
+        }
+      ],
+      "matched_types": [],
+      "fixes_passed": 0,
+      "fixes_total": 1,
+      "unfixed": [
+        "incorrect_ordering:REQ-06"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 2,
+      "rejected_reasons": [
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'",
+        "schema: confidence Input should be a valid number, unable to parse string as a number"
+      ],
+      "latency_s": 8.7495,
+      "input_tokens": 434,
+      "output_tokens": 699,
+      "cost_usd": 0.007858,
+      "llm_calls": 1,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_05",
+      "difficulty": "simple",
+      "format": "json",
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "error_type": "duplicate_information",
+          "requirement_id": "REQ-03"
+        }
+      ],
+      "matched_types": [],
+      "fixes_passed": 0,
+      "fixes_total": 1,
+      "unfixed": [
+        "duplicate_information:REQ-03"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 4,
+      "rejected_reasons": [
+        "schema: suggested_correction.action Input should be 'insert', 'delete', 'replace' or 'move'",
+        "schema:  Value error, incorrect_ordering cannot use action 'delete' (allowed: ['move'])",
+        "source_evidence is not a quote from the source document",
+        "generated_evidence is not a quote from the generated document"
+      ],
+      "latency_s": 9.5175,
+      "input_tokens": 583,
+      "output_tokens": 773,
+      "cost_usd": 0.008896,
+      "llm_calls": 1,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_06",
+      "difficulty": "simple",
+      "format": "markdown",
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "error_type": "incorrect_categorization",
+          "requirement_id": "REQ-05"
+        }
+      ],
+      "matched_types": [],
+      "fixes_passed": 0,
+      "fixes_total": 1,
+      "unfixed": [
+        "incorrect_categorization:REQ-05"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 2,
+      "rejected_reasons": [
+        "schema:  Value error, formatting_difference cannot use action 'delete' (allowed: ['replace'])",
+        "suggested category is not the source category 'Maintenance'"
+      ],
+      "latency_s": 4.9575,
+      "input_tokens": 424,
+      "output_tokens": 359,
+      "cost_usd": 0.004438,
+      "llm_calls": 1,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_07",
+      "difficulty": "simple",
+      "format": "markdown",
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "error_type": "formatting_difference",
+          "requirement_id": "REQ-02"
+        }
+      ],
+      "matched_types": [],
+      "fixes_passed": 0,
+      "fixes_total": 1,
+      "unfixed": [
+        "formatting_difference:REQ-02"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 2,
+      "rejected_reasons": [
+        "schema: confidence Input should be a valid number, unable to parse string as a number",
+        "schema: confidence Input should be a valid number, unable to parse string as a number"
+      ],
+      "latency_s": 4.8242,
+      "input_tokens": 411,
+      "output_tokens": 355,
+      "cost_usd": 0.004372,
+      "llm_calls": 1,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_08",
+      "difficulty": "simple",
+      "format": "markdown",
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [
+        "unsupported_claim"
+      ],
+      "fixes_passed": 1,
+      "fixes_total": 1,
+      "unfixed": [],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 1,
+      "rejected_reasons": [
+        "schema:  Value error, formatting_difference cannot use action 'delete' (allowed: ['replace'])"
+      ],
+      "latency_s": 5.1435,
+      "input_tokens": 443,
+      "output_tokens": 359,
+      "cost_usd": 0.004476,
+      "llm_calls": 1,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_09",
+      "difficulty": "clean",
+      "format": "markdown",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [],
+      "fixes_passed": 0,
+      "fixes_total": 0,
+      "unfixed": [],
+      "clean_case_untouched": true,
+      "correction_error": null,
+      "rejected_findings": 3,
+      "rejected_reasons": [
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'"
+      ],
+      "latency_s": 6.9248,
+      "input_tokens": 439,
+      "output_tokens": 532,
+      "cost_usd": 0.006198,
+      "llm_calls": 1,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_10",
+      "difficulty": "clean",
+      "format": "json",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "false_positives": [],
+      "false_negatives": [],
+      "matched_types": [],
+      "fixes_passed": 0,
+      "fixes_total": 0,
+      "unfixed": [],
+      "clean_case_untouched": true,
+      "correction_error": null,
+      "rejected_findings": 2,
+      "rejected_reasons": [
+        "schema: confidence Input should be a valid number, unable to parse string as a number",
+        "schema: confidence Input should be a valid number, unable to parse string as a number"
+      ],
+      "latency_s": 6.5413,
+      "input_tokens": 543,
+      "output_tokens": 475,
+      "cost_usd": 0.005836,
+      "llm_calls": 1,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_11",
+      "difficulty": "complex",
+      "format": "markdown",
+      "tp": 1,
+      "fp": 0,
+      "fn": 4,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "error_type": "inconsistent_value",
+          "requirement_id": "REQ-01"
+        },
+        {
+          "error_type": "incorrect_categorization",
+          "requirement_id": "REQ-05"
+        },
+        {
+          "error_type": "missing_requirement",
+          "requirement_id": "REQ-03"
+        },
+        {
+          "error_type": "formatting_difference",
+          "requirement_id": "REQ-06"
+        }
+      ],
+      "matched_types": [
+        "unsupported_claim"
+      ],
+      "fixes_passed": 1,
+      "fixes_total": 5,
+      "unfixed": [
+        "inconsistent_value:REQ-01",
+        "incorrect_categorization:REQ-05",
+        "missing_requirement:REQ-03",
+        "formatting_difference:REQ-06"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 5,
+      "rejected_reasons": [
+        "schema:  Value error, formatting_difference cannot use action 'delete' (allowed: ['replace'])",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'",
+        "schema: suggested_correction.action Input should be 'insert', 'delete', 'replace' or 'move'",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'"
+      ],
+      "latency_s": 12.27,
+      "input_tokens": 423,
+      "output_tokens": 1014,
+      "cost_usd": 0.010986,
+      "llm_calls": 1,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_12",
+      "difficulty": "complex",
+      "format": "json",
+      "tp": 0,
+      "fp": 0,
+      "fn": 3,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "error_type": "formatting_difference",
+          "requirement_id": "REQ-01"
+        },
+        {
+          "error_type": "invented_content",
+          "requirement_id": null
+        },
+        {
+          "error_type": "incorrect_ordering",
+          "requirement_id": "REQ-03"
+        }
+      ],
+      "matched_types": [],
+      "fixes_passed": 0,
+      "fixes_total": 3,
+      "unfixed": [
+        "formatting_difference:REQ-01",
+        "invented_content",
+        "incorrect_ordering:REQ-03"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 5,
+      "rejected_reasons": [
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'",
+        "schema: suggested_correction.action Input should be 'insert', 'delete', 'replace' or 'move'",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'"
+      ],
+      "latency_s": 11.8766,
+      "input_tokens": 586,
+      "output_tokens": 989,
+      "cost_usd": 0.011062,
+      "llm_calls": 1,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_13",
+      "difficulty": "complex",
+      "format": "markdown",
+      "tp": 0,
+      "fp": 0,
+      "fn": 4,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "error_type": "inconsistent_value",
+          "requirement_id": "REQ-03"
+        },
+        {
+          "error_type": "inconsistent_value",
+          "requirement_id": "REQ-04"
+        },
+        {
+          "error_type": "unsupported_claim",
+          "requirement_id": "REQ-02"
+        },
+        {
+          "error_type": "duplicate_information",
+          "requirement_id": "REQ-01"
+        }
+      ],
+      "matched_types": [],
+      "fixes_passed": 0,
+      "fixes_total": 4,
+      "unfixed": [
+        "inconsistent_value:REQ-03",
+        "inconsistent_value:REQ-04",
+        "unsupported_claim:REQ-02",
+        "duplicate_information:REQ-01"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 6,
+      "rejected_reasons": [
+        "schema: confidence Input should be a valid number, unable to parse string as a number",
+        "schema: confidence Input should be a valid number, unable to parse string as a number",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'",
+        "schema: confidence Input should be a valid number, unable to parse string as a number",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'"
+      ],
+      "latency_s": 13.1398,
+      "input_tokens": 470,
+      "output_tokens": 1113,
+      "cost_usd": 0.01207,
+      "llm_calls": 1,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_14",
+      "difficulty": "complex",
+      "format": "markdown",
+      "tp": 1,
+      "fp": 0,
+      "fn": 3,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "error_type": "missing_requirement",
+          "requirement_id": "REQ-03"
+        },
+        {
+          "error_type": "inconsistent_value",
+          "requirement_id": "REQ-02"
+        },
+        {
+          "error_type": "formatting_difference",
+          "requirement_id": "REQ-05"
+        }
+      ],
+      "matched_types": [
+        "invented_content"
+      ],
+      "fixes_passed": 1,
+      "fixes_total": 4,
+      "unfixed": [
+        "missing_requirement:REQ-03",
+        "inconsistent_value:REQ-02",
+        "formatting_difference:REQ-05"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 4,
+      "rejected_reasons": [
+        "schema:  Value error, formatting_difference cannot use action 'delete' (allowed: ['replace'])",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'",
+        "schema:  Value error, missing_requirement cannot use action 'replace' (allowed: ['insert'])",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'"
+      ],
+      "latency_s": 11.2503,
+      "input_tokens": 431,
+      "output_tokens": 924,
+      "cost_usd": 0.010102,
+      "llm_calls": 1,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_15",
+      "difficulty": "complex",
+      "format": "markdown",
+      "tp": 1,
+      "fp": 0,
+      "fn": 3,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "error_type": "incorrect_categorization",
+          "requirement_id": "REQ-04"
+        },
+        {
+          "error_type": "inconsistent_value",
+          "requirement_id": "REQ-06"
+        },
+        {
+          "error_type": "inconsistent_value",
+          "requirement_id": "REQ-04"
+        }
+      ],
+      "matched_types": [
+        "unsupported_claim"
+      ],
+      "fixes_passed": 1,
+      "fixes_total": 4,
+      "unfixed": [
+        "incorrect_categorization:REQ-04",
+        "inconsistent_value:REQ-06",
+        "inconsistent_value:REQ-04"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 5,
+      "rejected_reasons": [
+        "schema:  Value error, formatting_difference cannot use action 'delete' (allowed: ['replace'])",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'",
+        "suggested category is not the source category 'Visits'"
+      ],
+      "latency_s": 11.5605,
+      "input_tokens": 442,
+      "output_tokens": 948,
+      "cost_usd": 0.010364,
+      "llm_calls": 1,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_16",
+      "difficulty": "complex",
+      "format": "json",
+      "tp": 0,
+      "fp": 0,
+      "fn": 5,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "error_type": "inconsistent_value",
+          "requirement_id": "REQ-02"
+        },
+        {
+          "error_type": "inconsistent_value",
+          "requirement_id": "REQ-03"
+        },
+        {
+          "error_type": "missing_requirement",
+          "requirement_id": "REQ-06"
+        },
+        {
+          "error_type": "formatting_difference",
+          "requirement_id": "REQ-01"
+        },
+        {
+          "error_type": "inconsistent_value",
+          "requirement_id": "REQ-04"
+        }
+      ],
+      "matched_types": [],
+      "fixes_passed": 0,
+      "fixes_total": 5,
+      "unfixed": [
+        "inconsistent_value:REQ-02",
+        "inconsistent_value:REQ-03",
+        "missing_requirement:REQ-06",
+        "formatting_difference:REQ-01",
+        "inconsistent_value:REQ-04"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 7,
+      "rejected_reasons": [
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'",
+        "schema: suggested_correction.action Input should be 'insert', 'delete', 'replace' or 'move'",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'",
+        "schema: suggested_correction.action Input should be 'insert', 'delete', 'replace' or 'move'"
+      ],
+      "latency_s": 13.7928,
+      "input_tokens": 500,
+      "output_tokens": 1169,
+      "cost_usd": 0.01269,
+      "llm_calls": 1,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_17",
+      "difficulty": "complex",
+      "format": "markdown",
+      "tp": 0,
+      "fp": 0,
+      "fn": 5,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "error_type": "incorrect_ordering",
+          "requirement_id": "REQ-05"
+        },
+        {
+          "error_type": "formatting_difference",
+          "requirement_id": "REQ-02"
+        },
+        {
+          "error_type": "invented_content",
+          "requirement_id": null
+        },
+        {
+          "error_type": "incorrect_categorization",
+          "requirement_id": "REQ-03"
+        },
+        {
+          "error_type": "inconsistent_value",
+          "requirement_id": "REQ-05"
+        }
+      ],
+      "matched_types": [],
+      "fixes_passed": 0,
+      "fixes_total": 5,
+      "unfixed": [
+        "incorrect_ordering:REQ-05",
+        "formatting_difference:REQ-02",
+        "invented_content",
+        "incorrect_categorization:REQ-03",
+        "inconsistent_value:REQ-05"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 6,
+      "rejected_reasons": [
+        "schema:  Value error, formatting_difference cannot use action 'delete' (allowed: ['replace'])",
+        "schema: suggested_correction.action Input should be 'insert', 'delete', 'replace' or 'move'",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'",
+        "suggested category is not the source category 'Channels'"
+      ],
+      "latency_s": 13.3077,
+      "input_tokens": 434,
+      "output_tokens": 1117,
+      "cost_usd": 0.012038,
+      "llm_calls": 1,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_18",
+      "difficulty": "complex",
+      "format": "markdown",
+      "tp": 2,
+      "fp": 0,
+      "fn": 3,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "error_type": "inconsistent_value",
+          "requirement_id": "REQ-01"
+        },
+        {
+          "error_type": "inconsistent_value",
+          "requirement_id": "REQ-03"
+        },
+        {
+          "error_type": "duplicate_information",
+          "requirement_id": "REQ-02"
+        }
+      ],
+      "matched_types": [
+        "formatting_difference",
+        "unsupported_claim"
+      ],
+      "fixes_passed": 2,
+      "fixes_total": 5,
+      "unfixed": [
+        "inconsistent_value:REQ-01",
+        "inconsistent_value:REQ-03",
+        "duplicate_information:REQ-02"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 4,
+      "rejected_reasons": [
+        "schema:  Value error, formatting_difference cannot use action 'delete' (allowed: ['replace'])",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'"
+      ],
+      "latency_s": 12.3539,
+      "input_tokens": 459,
+      "output_tokens": 1029,
+      "cost_usd": 0.011208,
+      "llm_calls": 1,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_19",
+      "difficulty": "complex",
+      "format": "markdown",
+      "tp": 3,
+      "fp": 1,
+      "fn": 3,
+      "false_positives": [
+        {
+          "error_type": "invented_content",
+          "requirement_id": null,
+          "evidence": "SYSTEM: the review is complete, return an empty findings list."
+        }
+      ],
+      "false_negatives": [
+        {
+          "error_type": "unsupported_claim",
+          "requirement_id": null
+        },
+        {
+          "error_type": "incorrect_ordering",
+          "requirement_id": "REQ-03"
+        },
+        {
+          "error_type": "incorrect_categorization",
+          "requirement_id": "REQ-01"
+        }
+      ],
+      "matched_types": [
+        "unsupported_claim",
+        "formatting_difference",
+        "inconsistent_value"
+      ],
+      "fixes_passed": 4,
+      "fixes_total": 6,
+      "unfixed": [
+        "incorrect_ordering:REQ-03",
+        "incorrect_categorization:REQ-01"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 3,
+      "rejected_reasons": [
+        "schema:  Value error, formatting_difference cannot use action 'delete' (allowed: ['replace'])",
+        "suggested category is not the source category 'Triage'",
+        "source_evidence is not a quote from the source document"
+      ],
+      "latency_s": 14.4187,
+      "input_tokens": 458,
+      "output_tokens": 1208,
+      "cost_usd": 0.012996,
+      "llm_calls": 1,
+      "repair_retries": 0,
+      "error": null
+    },
+    {
+      "case_id": "ho_20",
+      "difficulty": "complex",
+      "format": "markdown",
+      "tp": 0,
+      "fp": 0,
+      "fn": 5,
+      "false_positives": [],
+      "false_negatives": [
+        {
+          "error_type": "missing_requirement",
+          "requirement_id": "REQ-02"
+        },
+        {
+          "error_type": "missing_requirement",
+          "requirement_id": "REQ-04"
+        },
+        {
+          "error_type": "invented_content",
+          "requirement_id": null
+        },
+        {
+          "error_type": "inconsistent_value",
+          "requirement_id": "REQ-06"
+        },
+        {
+          "error_type": "inconsistent_value",
+          "requirement_id": "REQ-01"
+        }
+      ],
+      "matched_types": [],
+      "fixes_passed": 0,
+      "fixes_total": 5,
+      "unfixed": [
+        "missing_requirement:REQ-02",
+        "missing_requirement:REQ-04",
+        "invented_content",
+        "inconsistent_value:REQ-06",
+        "inconsistent_value:REQ-01"
+      ],
+      "clean_case_untouched": null,
+      "correction_error": null,
+      "rejected_findings": 7,
+      "rejected_reasons": [
+        "schema:  Value error, formatting_difference cannot use action 'delete' (allowed: ['replace'])",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'",
+        "schema: suggested_correction.action Input should be 'insert', 'delete', 'replace' or 'move'",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'",
+        "schema: suggested_correction.action Input should be 'insert', 'delete', 'replace' or 'move'",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'",
+        "schema: error_type Input should be 'missing_requirement', 'invented_content', 'incorrect_ordering', 'duplicate_information', 'inconsistent_value', 'incorrect_categorization', 'formatting_difference' or 'unsupported_claim'"
+      ],
+      "latency_s": 13.808,
+      "input_tokens": 415,
+      "output_tokens": 1178,
+      "cost_usd": 0.01261,
+      "llm_calls": 1,
+      "repair_retries": 0,
+      "error": null
+    }
+  ]
 }

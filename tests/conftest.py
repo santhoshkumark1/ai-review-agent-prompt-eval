@@ -1,4 +1,5 @@
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -6,6 +7,12 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+
+# Tests must never call a real LLM or depend on a local .env. Empty values also stop load_dotenv
+# (which never overrides existing variables) from filling them in later.
+for _key in ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "OPENAI_MODEL", "REVIEW_API_KEY"):
+    os.environ[_key] = ""
+os.environ["LLM_PROVIDER"] = "anthropic"
 
 SOURCE = """# Requirements: Test Service
 ## Output rules

@@ -4,6 +4,10 @@ Checks an AI-generated document against the requirements it was generated from, 
 suggests small, safe corrections, and measures which reviewing approach works best: plain Python rules or
 an LLM with three different prompt strategies.
 
+**Headline result (measured, held-out set, 20 cases):** the few-shot prompt (V3) reaches **95.4% F1**, against 92.0%
+for hand-written rules and 28.1% for a zero-shot prompt on the same model. A full run of all three prompts costs about
+$1 (OpenAI `gpt-6.2-sol`). Details in [Measured evaluation results](#measured-evaluation-results).
+
 ![Review overview](screenshots/01_review_overview.png)
 
 ## Business problem
@@ -97,44 +101,44 @@ diff between any two.
 
 ## Measured evaluation results
 
-All numbers come from `python -m evaluations.run_evals` on 2026-12-14 and are saved in
-`evaluations/results/` (full tables in [`reports/eval_summary.md`](reports/eval_summary.md)).
+All numbers come from `python -m evaluations.run_evals` on 2026-12-14 and are saved in `evaluations/results/`
+(full tables and every failed case in [`reports/eval_summary.md`](reports/eval_summary.md)). The LLM runs used
+**OpenAI `gpt-6.2-sol`** (one call per case, default reasoning settings, list price $2 / $10 per million input / output tokens). The whole LLM
+evaluation, 3 prompts × 40 cases = 120 calls, cost **$1.08** (measured token counts × list price).
 
 | Split | Reviewer | Precision | Recall | F1 | FP | FN | Correction accuracy | Mean latency | Cost |
 |---|---|---|---|---|---|---|---|---|---|
-| dev (20 cases, 49 problems) | Deterministic | 100.0% | 87.8% | 93.5% | 0 | 6 | 85.7% | 0.2 ms | $0 |
-| held-out (20 cases, 54 problems) | Deterministic | 100.0% | 85.2% | 92.0% | 0 | 8 | 83.3% | 0.2 ms | $0 |
-| dev / held-out | LLM V1, V2, V3 | **not measured** | | | | | | | |
+| dev (20 cases, 49 problems) | Deterministic rules | 100.0% | 87.8% | 93.5% | 0 | 6 | 85.7% | 0.2 ms | $0 |
+|  | LLM V1 zero-shot | 83.3% | 20.4% | 32.8% | 2 | 39 | 24.5% | 8.8 s | $0.16 |
+|  | LLM V2 structured | 96.0% | 98.0% | 97.0% | 2 | 1 | 98.0% | 6.5 s | $0.15 |
+|  | LLM V3 few-shot | 96.0% | 98.0% | **97.0%** | 2 | 1 | 98.0% | 6.1 s | $0.22 |
+| held-out (20 cases, 54 problems) | Deterministic rules | 100.0% | 85.2% | 92.0% | 0 | 8 | 83.3% | 0.2 ms | $0 |
+|  | LLM V1 zero-shot | 90.0% | 16.7% | 28.1% | 1 | 45 | 18.5% | 9.5 s | $0.17 |
+|  | LLM V2 structured | 92.7% | 94.4% | 93.6% | 4 | 3 | 92.6% | 6.6 s | $0.15 |
+|  | LLM V3 few-shot | 94.5% | 96.3% | **95.4%** | 3 | 2 | 94.4% | 6.6 s | $0.23 |
 
-**LLM results are not measured yet:** no API key was available when these runs were made. The LLM
-reviewer, its retries and its grounding are covered by tests with a clearly labelled offline fake client,
-but no model scores are reported until real calls are made. To measure them, add a key to `.env` and run
-`make eval-llm` (about 120 calls on `claude-opus-5-5` at low effort).
+**What the results show**
+- **The prompt matters more than the model.** Same model, same cases: V1 (zero-shot, no schema) scores
+  28.1% F1 on held-out, V2 (rules + schema) 93.6%, V3 (few-shot) 95.4%.
+- **Why V1 fails: mostly format.** With no schema in the prompt, V1 invented its own labels and fields (error types
+  that do not exist, edit actions that are not allowed for the type, confidence written as text). Pydantic validation
+  rejected 139 V1 findings across both splits, against 0 for V2 and 3 for V3. The validation
+  layer did its job: nothing malformed reached the correction engine.
+- **V2 → V3:** few-shot examples lifted held-out recall from 94.4% to 96.3% and caught every value change
+  (16/16, V2 13/16), for about 50% more cost per case ($0.0114 vs $0.0077). On dev, V2 and V3 tie.
+- **LLM vs rules:** the best prompt beats the rules on recall (+11 points on held-out), but the rules
+  never raise a false alarm and cost nothing. The LLM's remaining errors are mostly false "unsupported claim"
+  findings: it flags a reworded sentence as a new claim.
+- **Held-out vs dev:** V3 drops only 1.6 points of F1 on held-out; V3's examples came from dev cases only.
 
-### Estimated LLM cost (assumption, not measured)
-
-`make estimate` prices a full LLM run without calling any model. Input tokens come from the real rendered
-prompts for all 40 cases (characters / 4, so about ±25%). Output tokens per call are an **assumption**
-(low 800, typical 2,000, high 4,000, including hidden reasoning at effort `low`). Full table:
-[`reports/llm_cost_estimate.md`](reports/llm_cost_estimate.md).
-
-| Full run: 3 prompts x 40 cases = 120 calls | Input tokens (est.) | Low | Typical | High |
-|---|---|---|---|---|
-| `claude-opus-5-5` ($4 / $20 per M tokens) | ~205K | $2.74 | $5.62 | $10.42 |
-| `claude-sonnet-5-5` ($2 / $10) | ~205K | $1.37 | $2.81 | $5.21 |
-| `claude-haiku-5-5` ($0.10 / $0.50) | ~205K | $0.07 | $0.14 | $0.26 |
-
-V3 (few-shot) sends about 6x the input of V1 (~64K vs ~10K tokens per split), but on Opus the output side
-dominates, so V3 costs only about 25% more per run. These are planning numbers; the real token counts and
-cost are recorded per run by `run_evals` and will replace them.
+![Comparison charts](reports/charts/reviewer_comparison.png)
+![Cost vs F1](reports/charts/cost_vs_f1.png)
+![Recall by error type](reports/charts/recall_by_error_type_held_out.png)
 
 What the deterministic reviewer misses (held-out): meaning changes with no number ("before" → "after",
 "hospitals" → "shopping centers", "only at marked docking stations" → "at any public bike rack"), values
 written another way ("3 PM" for "15:00", "thirty days"), a savings claim with no comma or marker word, and a
 free-text superlative ("the fastest in the industry"). Every failed case is listed in the report.
-
-![Comparison charts](reports/charts/reviewer_comparison.png)
-![Recall by error type](reports/charts/recall_by_error_type_held_out.png)
 
 ## Measured test results
 
@@ -205,8 +209,9 @@ Other endpoints: `GET /health`, `GET /prompts`, `GET /reviews/{id}`. If `REVIEW_
 
 ## Limitations
 
-- **LLM results not measured yet** (no API key at run time). Only the *cost* is estimated (clearly labelled);
-  no LLM precision, recall or F1 is estimated.
+- **One LLM run, one model:** each prompt was run once per case on one OpenAI model. LLM output varies between
+  runs, so differences of a point or two (for example V2 vs V3 on dev) are within noise. The Anthropic client is
+  implemented and tested with a fake client but was not run for these results.
 - **Small, synthetic dataset:** 40 cases and 103 reference problems, written by the same person who wrote
   the deterministic rules, so the rules' score is optimistic. Real generated documents will be messier.
 - **Fixed input layout:** requirements must be `REQ-XX | Category | Statement` lines; free-form specs are
